@@ -174,15 +174,16 @@ switch ($Step) {
         foreach ($name in 'in', 'out', 'err') { $files[$name] = Join-Path $work "gh-$name.txt"; [System.IO.File]::WriteAllText($files[$name], '') }
         $gh = Start-Process gh -ArgumentList 'auth login --hostname github.com --git-protocol https --web' -PassThru -NoNewWindow -ErrorAction Stop `
             -RedirectStandardInput $files['in'] -RedirectStandardOutput $files['out'] -RedirectStandardError $files['err']
+        if (-not $gh) { throw 'gh did not start' }
         $deadline = (Get-Date).AddSeconds($SignInSeconds)
         do {
             Start-Sleep -Milliseconds 500
             $shown = (Get-Content -LiteralPath $files['out'], $files['err']) -join "`n"
-            # The code as gh presents it, while gh waits for it to be typed: not part of an error about that address.
-            $ok = $shown -cmatch "one-time code:\s*$code" -and $shown -match 'github\.com/login/device(?![/\w])' -and -not $gh.HasExited
+            # The code as gh presents it, which differs once gh has copied it to a clipboard, while gh waits for it to be typed.
+            $ok = $shown -cmatch "[Oo]ne-time code(:\s*| \()$code" -and $shown -match 'github\.com/login/device(?![/\w])' -and -not $gh.HasExited
         } until ($ok -or $gh.HasExited -or (Get-Date) -gt $deadline)
         if (-not $gh.HasExited) { Stop-Process -Id $gh.Id -Force }
-        if (-not $ok) { throw "gh showed no code: $($shown -creplace $code, '(code)')" }
+        if (-not $ok) { throw "gh showed no code: $($shown -creplace '[0-9A-Z]{4}-[0-9A-Z]*', '(code)')" }
         Write-Output 'code shown, with the address to type it at'
     }
 }
