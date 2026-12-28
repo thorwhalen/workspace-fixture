@@ -1,0 +1,8 @@
+{
+  "name": "not-a-real-workshop",
+  "description": "Test fixture: two placeholder skills, not a real workspace",
+  "author": {
+    "name": "Robin Example"
+  },
+  "license": "MIT"
+}

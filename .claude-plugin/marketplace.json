@@ -1,0 +1,14 @@
+{
+  "name": "workspace-fixture",
+  "owner": {
+    "name": "Robin Example"
+  },
+  "plugins": [
+    {
+      "name": "not-a-real-workshop",
+      "source": "./plugins/not-a-real-workshop",
+      "description": "Test fixture: two placeholder skills, not a real workspace",
+      "license": "MIT"
+    }
+  ]
+}

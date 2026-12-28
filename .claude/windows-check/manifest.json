@@ -1,0 +1,67 @@
+{
+  "requires": [
+    {
+      "name": "Git",
+      "command": "git",
+      "versionArg": "--version",
+      "install": "winget install --id Git.Git -e"
+    },
+    {
+      "name": "GitHub CLI",
+      "command": "gh",
+      "versionArg": "--version",
+      "install": "winget install --id GitHub.cli -e"
+    }
+  ],
+  "steps": [
+    {
+      "name": "fresh HTTPS clone",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step clone",
+      "expectOutput": "cloned"
+    },
+    {
+      "name": "requirements before Claude Code: reported missing",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step before",
+      "expectOutput": "reported missing"
+    },
+    {
+      "name": "Claude Code installs with the documented one-liner",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step install",
+      "expectOutput": "(?m)^installed: \\d",
+      "timeoutSeconds": 600
+    },
+    {
+      "name": "requirements after Claude Code: all present",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step after",
+      "expectOutput": "reported present"
+    },
+    {
+      "name": "the marketplace and its plugin are valid",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step validate",
+      "expectOutput": "valid: 1 plugin"
+    },
+    {
+      "name": "marketplace add and plugin install, isolated config",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step marketplace",
+      "expectOutput": "installed and enabled"
+    },
+    {
+      "name": "project settings register the marketplace once the folder is trusted",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step project-settings",
+      "expectOutput": "registered once trusted"
+    },
+    {
+      "name": "GitHub sign-in shows its code with no keyboard",
+      "changes": true,
+      "run": "& ./.claude/windows-check/Test-InstallPath.ps1 -Step sign-in",
+      "expectOutput": "code shown"
+    }
+  ]
+}

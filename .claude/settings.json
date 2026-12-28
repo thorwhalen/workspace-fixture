@@ -1,0 +1,18 @@
+{
+  "extraKnownMarketplaces": {
+    "workspace-fixture": {
+      "source": {
+        "source": "directory",
+        "path": "./"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "not-a-real-workshop@workspace-fixture": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)"
+    ]
+  }
+}

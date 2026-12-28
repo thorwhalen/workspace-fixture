@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MIT
+# On every push, and once a week because Claude Code and its installer change without this repository changing.
+# It needs no secret. Without -AllowChanges every step of the install path is skipped.
+name: windows-check
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, shell: powershell }
+          - { os: windows-latest, shell: pwsh }
+          - { os: macos-latest, shell: pwsh }
+          - { os: ubuntu-latest, shell: pwsh }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Workspace check (${{ matrix.os }}, ${{ matrix.shell }})
+        run: ./.claude/windows-check/Test-Workspace.ps1 -AllowChanges -Summary $env:GITHUB_STEP_SUMMARY

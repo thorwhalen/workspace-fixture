@@ -1,0 +1,5 @@
+{
+  "requires": [
+    { "name": "Claude Code", "command": "claude", "versionArg": "--version", "why": "installing the workspace's plugin" }
+  ]
+}
